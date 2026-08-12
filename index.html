@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Suche</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  padding: 25px 15px;
+}
+
+.box {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.1);
+}
+
+h1 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  font-size: 17px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 10px;
+  background: #111;
+  color: white;
+  font-size: 16px;
+}
+
+.info {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f1f1f1;
+  border-radius: 10px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🔎 Instagram Suche</h1>
+
+<p>
+Gib den Instagram-Namen ein, nach dem du suchen möchtest:
+</p>
+
+<input id="name" placeholder="@beispielname">
+
+<button onclick="mentions()">
+🔎 @Erwähnungen suchen
+</button>
+
+<button onclick="tags()">
+🏷️ Markierungen ansehen
+</button>
+
+<button onclick="both()">
+🔎 Beides suchen
+</button>
+
+<div class="info">
+Die Suche funktioniert nur mit öffentlich auffindbaren
+Instagram-Inhalten. Private Inhalte können nicht durchsucht werden.
+</div>
+
+</div>
+
+<script>
+
+function getName() {
+
+  let name = document.getElementById("name").value.trim();
+
+  name = name.replace(/^@+/, "");
+
+  if (!name) {
+    alert("Bitte zuerst einen Instagram-Namen eingeben.");
+    return null;
+  }
+
+  return name;
+}
+
+function mentions() {
+
+  let name = getName();
+
+  if (!name) return;
+
+  let search =
+    'site:instagram.com "@' + name + '"';
+
+  window.open(
+    "https://www.google.com/search?q=" +
+    encodeURIComponent(search),
+    "_blank"
+  );
+}
+
+function tags() {
+
+  let name = getName();
+
+  if (!name) return;
+
+  window.open(
+    "https://www.instagram.com/" +
+    encodeURIComponent(name) +
+    "/tagged/",
+    "_blank"
+  );
+}
+
+function both() {
+
+  mentions();
+
+  setTimeout(function() {
+    tags();
+  }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
